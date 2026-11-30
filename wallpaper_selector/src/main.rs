@@ -1,16 +1,20 @@
 
 use std::{path::PathBuf, process::Command};
 
+mod config;
 mod fylesystem;
 mod selector;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 
+    let config = config::Config::load()?;
+
+
     let home = std::env::var("HOME").expect("HOME não definido");
 
-    let root = PathBuf::from(&home).join("Pictures/Wallpapers");
+    let root = PathBuf::from(&home).join(&config.wallpaper_dir);
 
-    let active_folder = PathBuf::from(&home).join(".config/hypr/wallpaper-manager/active-folder");
+    let active_folder = PathBuf::from(&home).join(&config.active_folder_file);
 
     let wallpapers = fylesystem::list_directories(&root)?;
 
