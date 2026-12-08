@@ -1,0 +1,174 @@
+
+:root {
+  font-family: "JetBrains Mono", monospace;
+  color: #e1e4da;
+  background: #11140f;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+  background: #11140f;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  user-select: none;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #74816d;
+}
+
+.title-group h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+
+.title-group p {
+  font-size: 12px;
+  color: #818b7a;
+  margin: 0;
+}
+
+.folder-count {
+  color: #39ff14;
+  font-size: 13px;
+  border: 1px solid #283725;
+  padding: 6px 9px;
+}
+
+.directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.directory-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: #171c15;
+  color: #b8c0b2;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms ease, border 120ms ease;
+}
+
+.directory-item:hover {
+  background: #1c2419;
+}
+
+.directory-item.selected {
+  background: #202b1c;
+  border-color: #39ff14;
+  color: #e4f5dd;
+}
+
+.folder-icon {
+  color: #39ff14;
+  font-size: 14px;
+}
+
+.directory-name {
+  flex: 1;
+  font-size: 13px;
+}
+
+.item-index {
+  font-size: 10px;
+  color: #596653;
+}
+
+.status {
+  color: #7c8977;
+  font-size: 12px;
+  padding: 10px;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #252d21;
+  padding-top: 14px;
+}
+
+.key-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  color: #7c8977;
+}
+
+.key-hints span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+kbd {
+  border: 1px solid #35402f;
+  background: #1a2017;
+  color: #b9c8ae;
+  padding: 2px 5px;
+  font-size: 10px;
+}
+
+.confirm-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: none;
+  background: #39ff14;
+  color: #10150e;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+.confirm-button:hover {
+  opacity: 0.85;
+}
+
+.confirm-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

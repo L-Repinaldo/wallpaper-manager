@@ -1,5 +1,6 @@
+
 use serde::Deserialize;
-use std::{fs, error::Error};
+use std::{error::Error, fs, path::Path};
 
 #[derive(Deserialize)]
 pub struct Config {
@@ -8,11 +9,11 @@ pub struct Config {
 }
 
 impl Config {
-    pub fn load() -> Result<Self, Box<dyn Error>> {
-        let content = fs::read_to_string("config.local.toml")?;
 
+    // Permite informar explicitamente o caminho do arquivo
+    pub fn load_from(path: impl AsRef<Path>) -> Result<Self, Box<dyn Error>> {
+        let content = fs::read_to_string(path)?;
         let config: Config = toml::from_str(&content)?;
-
         Ok(config)
     }
 }
